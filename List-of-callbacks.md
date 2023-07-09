@@ -143,8 +143,83 @@ Called when the entity hears a noise
 
 
 
+# Callbacks for weapon perks
+
+## on_attach
+
+Called when the perk is attached to something
+
+    function( self, parent )
+
+Parameters:
+- parent: what it’s attached to
+
+## on_detach
+
+Called when the perk is detached from something
+
+    function( self, parent )
+
+Parameters:
+- parent: what it’s detached from
+
+## on_aim
+
+Called when the user (the player) aims
+
+    function ( self, entity, target, weapon )
+
+Parameters:
+- entity: the user
+- target: the targeted being
+- weapon: the weapon the perk is on (?)
+
+## on_level_up
+
+Called when a unique level up. 
+
+    function ( self, item )
+
+Parameters:
+- item: ?
+
+## on_rearm
+
+Called when?
+
+    function( self, entity, weapon )
+
+Parameters:
+- entity: ?
+- weapon: weapon the perk is attached to
+
+## on_kill
+
+Called when the weapon kills something
+
+    function ( self, entity, target, weapon, gibbed, coord )
+
+Parameters:
+- entity: killer
+- target: killed
+- weapon: weapon the perk is attached to
+- gibbed: boolean
+- coord: of the killed?
+
+## on_damage
 
 # Callbacks for weapons
+
+    function ( unused, weapon, who, amount, source )
+
+Parameters:
+...
+
+## on_holster
+
+Called when the weapon is swapped out?
+
+    function(self)
 
 ## on_activate
 
@@ -174,7 +249,7 @@ Called when it deals damage over an area
 
 ## on_activate
 
-Called on damage?
+Called when?
 
     function( self, entity )
 
