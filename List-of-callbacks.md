@@ -1,18 +1,135 @@
 Callbacks are Lua functions that are automatically called by the engine when some conditions are met.
 
+Be careful: some callbacks for different kind of blueprints can the same name but differents arguments.
+
 [CPIOD: this is very much a work in progress… It would be great to sort them by the type of blueprint they can be applied to]
+
+# Vocabulary (should be moved to another page)
+
+An entity is anything that exists in the ECS: weapons, enemies, levels, etc.
+
+# Callback for all entities
+
+## on_create
+
+Called when the entity is created. Used to initialize the entity.
+
+    function( self )
+
+# Callback on beings
+
+## on_pickup
+
+Called when the being picks up something
+
+    function( self, what )
+
+Parameters:
+- what: what is picked up
+
+## on_spot
+
+Called when the units see something for the first time
+
+    function( self, what )
+
+Parameters:
+- what: what is seen
 
 ## on_action
 
-Called when the entity can act (?)
-
-Applies to: entities
+Called when the entity can act
 
     function ( self, entity, time_passed, last )
 
-time_passed: in-game time since the last call
+Parameters:
+- time_passed: in-game time since the last call
+- entity: the entity this object is attached to
+- last: ?
 
-entity: the entity this object is attached to
+## on_die
+
+Called when the entity dies
+
+    function( self, killer, current, weapon )
+
+Parameters:
+- killer: the killer of the entity
+- current: ?
+- weapon: the killing weapon
+
+## on_move
+
+Called when the unit moves
+
+    function ( self, entity )
+
+Parameters:
+- entity: ?
+
+# Callback on beings with AI
+
+## on_attacked
+
+Called when the entity is attacked
+
+    on_attacked = "aitk.on_attacked",
+
+## on_action
+
+Called when the entity can act
+
+    on_action   = "aitk.standard_ai",
+
+## on_noise
+
+Called when the entity hears a noise
+
+    on_noise    = "aitk.on_noise",
+
+# Callbacks for armor
+
+
+
+
+# Callbacks for weapons
+
+## on_damage
+
+Called when it deals damage
+
+    function ( weapon, who, amount, source )
+
+Parameters:
+- who: the entity that is damaged
+- amount: the amount of health dealt
+- source: ?
+
+## on_area_damage
+
+Called when it deals damage over an area
+
+    function ( self, level, c, damage, distance )
+
+## on_activate
+
+Called on damage?
+
+    function( self, entity )
+
+Parameters:
+- entity: what received the damage
+
+## on_timer
+
+Unclear when it’s called
+
+    function ( self, first )
+
+Parameters:
+- first: ?
+
+# Callbacks that need to be sorted...
 
 ## on_activate
 
@@ -36,11 +153,8 @@ Applies to: entities
 
 ## on_apply_damage
 
-## on_area_damage
-
 ## on_attach
 
-## on_attacked
 
 ## on_bot_disable
 
@@ -61,10 +175,6 @@ Applies to: events, …
     function ( self, level )
 
 ## on_collide
-
-## on_create
-
-Applies to: everything
 
 ## on_create_entity
 
@@ -128,7 +238,6 @@ Entity:
 
 ## on_next
 
-## on_noise
 
 ## on_picked_up
 
@@ -177,8 +286,6 @@ Entity:
 ## on_terminal_refresh
 
 ## on_tick
-
-## on_timer
 
 ## on_unique
 
