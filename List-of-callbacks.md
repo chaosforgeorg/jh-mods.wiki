@@ -1,4 +1,7 @@
-Callbacks are Lua functions that are automatically called by the engine when some conditions are met.
+Callbacks are Lua functions that are automatically called by the engine when some conditions are met. They can also be manually called with:
+
+    world:lua_callback( entity, "callback_name" )
+
 
 Be careful: some callbacks for different kind of blueprints can the same name but differents arguments.
 
@@ -10,6 +13,15 @@ An entity is anything that exists in the ECS: weapons, enemies, levels, etc.
 
 # Callback for all entities
 
+## on_enter_level
+
+Called when the entity enters a level (only useful for the player?)
+
+    function ( self, entity )
+
+Parameters:
+- entity: ?
+
 ## on_create
 
 Called when the entity is created. Used to initialize the entity.
@@ -17,6 +29,46 @@ Called when the entity is created. Used to initialize the entity.
     function( self )
 
 # Callback on beings
+
+## on_load
+
+Called when?
+
+    function ( self )
+
+## on_receive_damage
+
+Called when the being receives damage
+
+     function ( self, source, weapon, amount )
+
+Parameters:
+- source: the unit that deals the damage?
+- weapon: origin of the damage
+- amount: health lost
+
+## on_activate
+
+Called when an action is performed on the being? (like hacking for bots)
+
+    function( self, who, level, param )
+
+Parameters:
+- who: who does the action
+- level: current level
+- param: ?
+
+## on_post_command
+
+Called after the being chose its action
+
+    function ( self, actor, cmt, weapon, time )
+
+Parameters:
+- actor: target?
+- cmt: ?
+- weapon: ?
+- time: ?
 
 ## on_pickup
 
@@ -93,6 +145,15 @@ Called when the entity hears a noise
 
 
 # Callbacks for weapons
+
+## on_activate
+
+Called when the weapon is equiped?
+
+    function( self, entity )
+
+Parameters:
+- entity: the entity that uses the weapon
 
 ## on_damage
 
