@@ -28,7 +28,7 @@ Called when the entity is created. Used to initialize the entity.
 
     function( self )
 
-# Callback on beings
+# Callback on beings (and everything attached to them)
 
 ## on_load
 
@@ -139,15 +139,9 @@ Called when the entity hears a noise
 
     on_noise    = "aitk.on_noise",
 
-# Callbacks for armor
-
-
-
-# Callbacks for weapon perks
-
 ## on_attach
 
-Called when the perk is attached to something
+Called when the item is attached to something
 
     function( self, parent )
 
@@ -156,7 +150,7 @@ Parameters:
 
 ## on_detach
 
-Called when the perk is detached from something
+Called when the item is detached from something
 
     function( self, parent )
 
@@ -208,8 +202,6 @@ Parameters:
 
 ## on_damage
 
-# Callbacks for weapons
-
     function ( unused, weapon, who, amount, source )
 
 Parameters:
@@ -246,15 +238,6 @@ Parameters:
 Called when it deals damage over an area
 
     function ( self, level, c, damage, distance )
-
-## on_activate
-
-Called when?
-
-    function( self, entity )
-
-Parameters:
-- entity: what received the damage
 
 ## on_timer
 
