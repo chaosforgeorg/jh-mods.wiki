@@ -10,3 +10,5 @@ Now you have access to the following special keys:
 * F7 force creates a save file
 
 If a debug.local.lua exists in the launch folder, it will be loaded on first console use (so you can add debugging helper functions in it).
+
+Modmode is a subset of testmode, so scoretable, player data and achievements will be unaffected while using it.
