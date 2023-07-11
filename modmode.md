@@ -8,3 +8,5 @@ Now you have access to the following special keys:
 * F5 reveals level
 * F6 gives a BFG and some cells
 * F7 force creates a save file
+
+If a debug.local.lua exists in the launch folder, it will be loaded on first console use (so you can add debugging helper functions in it).
