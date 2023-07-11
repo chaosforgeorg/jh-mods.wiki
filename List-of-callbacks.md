@@ -2,25 +2,11 @@ Callbacks are Lua functions that are automatically called by the engine when som
 
     world:lua_callback( entity, "callback_name" )
 
+Be careful: some callbacks for different kind of blueprints can the same name but different arguments.
 
-Be careful: some callbacks for different kind of blueprints can the same name but differents arguments.
+(CPIOD: this is very much a work in progress… It would be great to sort them by the type of blueprint they can be applied to)
 
-[CPIOD: this is very much a work in progress… It would be great to sort them by the type of blueprint they can be applied to]
-
-# Vocabulary (should be moved to another page)
-
-An entity is anything that exists in the ECS: weapons, enemies, levels, etc.
-
-# Callback for all entities
-
-## on_enter_level
-
-Called when the entity enters a level (only useful for the player?)
-
-    function ( self, entity )
-
-Parameters:
-- entity: ?
+# Callbacks for all entities
 
 ## on_create
 
@@ -28,13 +14,133 @@ Called when the entity is created. Used to initialize the entity.
 
     function( self )
 
-# Callback on beings (and everything attached to them)
+## on_attach
+
+Called when the item is attached to something
+
+    function( self, parent )
+
+Parameters:
+- parent: what it’s attached to
+
+## on_detach
+
+Called when the item is detached from something
+
+    function( self, parent )
+
+Parameters:
+- parent: what it’s detached from
+
+## on_enter
+
+Called when an entity enters the same spot. Used for elevators, portals, item acquired automatically (backpack, health orb...)
+
+    function( self, entity )
+
+## on_proximity
+
+Called when an entity is on an adjacent tile.
+
+		function(self,entity,inside)
+
+# Callbacks for worlds
+
+Words are registered with "register_world" instead of "register_blueprint"
+
+## on_setup
+
+## on_next
 
 ## on_load
 
-Called when?
+## on_init
+
+## on_end
+
+## on_stats
+
+## on_entity
+
+# Callback for events/levels
+
+## on_update
+
+## on_cleared
+
+Called when the level is cleared (when the level title turns blue)
+
+    function ( self, level )
+
+## is_cleared
 
     function ( self )
+
+## on_move
+
+Called when a being moves
+
+    function ( self, who, position )
+
+## on_enter_level
+
+    function ( self )
+
+## on_create_entity
+
+    function ( level, entity )
+
+## on_enter_level
+
+Applies to: events, …
+
+    function ( self, level, entity, reenter )
+
+# Callback for challenges
+
+## on_create_player
+
+    function( self, player )
+
+## on_mortem
+
+    function( self, player, win )
+
+## can_pick_trait
+
+    function( self, player, trait_id )
+
+# Callback for beings
+
+## on_enter_level
+
+Called when the entity enters a level (only useful for the player?)
+
+    function ( self, entity, reenter )
+
+Parameters:
+- entity: the entity that enters
+- reenter: boolean
+
+## on_wait
+
+Called when the user waits
+
+    function ( self, entity )
+
+Parameters:
+- entity: the entity that waits
+
+## on_aim
+
+Called when the user aims
+
+    function ( self, entity, target, weapon )
+
+Parameters:
+- entity: the user
+- target: the targeted being
+- weapon: the weapon the perk is on (?)
 
 ## on_receive_damage
 
@@ -47,6 +153,12 @@ Parameters:
 - weapon: origin of the damage
 - amount: health lost
 
+## on_incoming_damage
+
+Called when the entity is about to get damage. Useful to modify resistances before the amount of lost HP is computed
+
+    function ( self, entity, source )
+
 ## on_activate
 
 Called when an action is performed on the being? (like hacking for bots)
@@ -58,17 +170,23 @@ Parameters:
 - level: current level
 - param: ?
 
+## on_pre_command
+
+Called before a command is performed
+
+    function ( self, entity, command, target )
+
 ## on_post_command
 
-Called after the being chose its action
+Called after a command is performed
 
-    function ( self, actor, cmt, weapon, time )
+    function ( self, actor, cmt, target, time )
 
 Parameters:
-- actor: target?
-- cmt: ?
-- weapon: ?
-- time: ?
+- actor: entity doing the action
+- cmt: the command
+- target: target of the command
+- time: duration of the command?
 
 ## on_pickup
 
@@ -119,84 +237,31 @@ Called when the unit moves
 Parameters:
 - entity: ?
 
-# Callback on beings with AI
+## on_pre_move
 
-## on_attacked
-
-Called when the entity is attacked
-
-    on_attacked = "aitk.on_attacked",
-
-## on_action
-
-Called when the entity can act
-
-    on_action   = "aitk.standard_ai",
-
-## on_noise
-
-Called when the entity hears a noise
-
-    on_noise    = "aitk.on_noise",
-
-## on_attach
-
-Called when the item is attached to something
-
-    function( self, parent )
-
-Parameters:
-- parent: what it’s attached to
-
-## on_detach
-
-Called when the item is detached from something
-
-    function( self, parent )
-
-Parameters:
-- parent: what it’s detached from
-
-## on_aim
-
-Called when the user (the player) aims
-
-    function ( self, entity, target, weapon )
-
-Parameters:
-- entity: the user
-- target: the targeted being
-- weapon: the weapon the perk is on (?)
-
-## on_level_up
-
-Called when a unique level up. 
-
-    function ( self, item )
-
-Parameters:
-- item: ?
+    function ( self, user )
 
 ## on_rearm
 
-Called when?
+Called when the entity swaps weapons
 
-    function( self, entity, weapon )
+	function(self,entity,wpn,wpn_next)
 
 Parameters:
-- entity: ?
-- weapon: weapon the perk is attached to
+- entity: the swapping entity
+- wpn: previous weapon
+- wpn_next: next weapon
 
 ## on_kill
 
-Called when the weapon kills something
+Called when the entity kills something
 
     function ( self, entity, target, weapon, gibbed, coord )
 
 Parameters:
 - entity: killer
 - target: killed
-- weapon: weapon the perk is attached to
+- weapon: weapon used for killing
 - gibbed: boolean
 - coord: of the killed?
 
@@ -209,7 +274,7 @@ Parameters:
 
 ## on_holster
 
-Called when the weapon is swapped out?
+Called when the weapon is swapped out
 
     function(self)
 
@@ -239,6 +304,36 @@ Called when it deals damage over an area
 
     function ( self, level, c, damage, distance )
 
+
+# Callback for the player only
+
+## on_adrenaline
+
+## on_stealth
+
+## on_smoke_screen
+
+
+# Callback for beings with AI
+
+## on_attacked
+
+Called when the entity is attacked
+
+    on_attacked = "aitk.on_attacked",
+
+## on_action
+
+Called when the entity can act
+
+    on_action   = "aitk.standard_ai",
+
+## on_noise
+
+Called when the entity hears a noise
+
+    on_noise    = "aitk.on_noise",
+
 ## on_timer
 
 Unclear when it’s called
@@ -248,185 +343,71 @@ Unclear when it’s called
 Parameters:
 - first: ?
 
-# Callbacks that need to be sorted...
+# Callbacks for traits
 
-## on_activate
+# on_activate
 
-"Action" button is used (?)
+Called when the skill is bought
 
-Applies to: entities (incl. menus in terminal)
+    function(self,entity)
 
-    function( self, who, level, param, id )
+# on_use
 
-## on_activate_other
+Called when an active skill is used
 
-## on_activate_valve
+    function ( self, entity, level, target )
 
-## on_adrenaline
-
-## on_aim
-
-Applies to: entities
-
-    function ( self, entity, target, weapon )
-
-## on_apply_damage
-
-## on_attach
-
-
-## on_bot_disable
-
-## on_bot_hack
-
-## on_break_stealth
-
-## on_callback
-
-## on_claim_fiends
-
-## on_cleared
-
-Called when the level is cleared (when the level title turns blue)
-
-Applies to: events, …
-
-    function ( self, level )
-
-## on_collide
-
-## on_create_entity
-
-## on_create_player
-
-## on_critical
-
-## on_damage
-
-## on_detach
-
-## on_die
+# Callbacks for item only
 
 ## on_dropped
 
-## on_end
+Only used for the frozen heart
 
-## on_enter
+    function( self, who )
 
-## on_enter_level
-
-Applies to: events, …
-
-Events:
-    function ( self, level, entity, reenter )
-
-Entity:
-    function ( self, entity, reenter )
-
-## on_entity
-
-## on_exit
-
-## on_finish
-
-## on_fire
-
-## on_heart
-
-## on_hit
-
-## on_holster
-
-## on_incoming_damage
-
-## on_init
-
-## on_junk
-
-## on_kill
-
-## on_level_up
-
-## on_load
-
-## on_lootbox_open
-
-## on_mortem
-
-## on_move
-
-## on_next
-
+Parameters:
+- who: the dropper
 
 ## on_picked_up
 
-## on_pickup
+Only used for the frozen heart
 
-## on_portal
+    function( self, who )
 
-## on_post_command
-
-## on_pre_command
-
-## on_pre_move
-
-## on_proximity
-
-## on_rearm
-
-## on_receive_damage
-
-## on_red_unlock
-
-## on_resource_power
-
-## on_setup
-
-## on_shell_close
-
-## on_shell_open
-
-## on_shot
-
-## on_smoke_screen
-
-## on_spot
-
-## on_station_activate
-
-## on_stats
-
-## on_stealth
-
-## on_switch
-
-## on_terminal_activate
-
-## on_terminal_refresh
-
-## on_tick
-
-## on_unique
-
-## on_update
+Parameters:
+- who: the picker
 
 ## on_use
 
-## on_wait
+Called when a consumable is used
 
-## on_wave_clear
+    function(self,entity)
 
-## can_bleed
+## on_level_up
 
-## can_burn
+Called when a unique level up. 
+
+    function ( self, item )
+
+Parameters:
+- item: ?
 
 ## can_drop
 
-## can_fail
+Called when the entity wants to drop the item
 
-## can_pick_trait
+    function ( self, owner, confirm, pickup )
 
 ## can_pickup
 
-## is_cleared
+Called when the entity wants to pick up an item
 
+    function( self, player, item )
+
+# Callbacks that need to be sorted...
+
+## on_activate_other
+
+## on_callback
+
+## on_terminal_refresh
