@@ -1,6 +1,8 @@
 0. Extract the Lua files with `jh --extract core.nvc`
 1. Most files related to be behavior of the game is in `data/lua/jh/data`
 2. To create a mod, create a new directory in `[JH main directory]/mods/` and a file `main.lua` in it
+3. To import lua files, use `nova.require "access_path"`
+4. To print in the log file, use `nova.log` or `nova.warning`
 
 # How to create a challenge
 
