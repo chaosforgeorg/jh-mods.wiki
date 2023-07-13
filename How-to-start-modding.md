@@ -88,3 +88,18 @@ register_blueprint "trait_golddigger"
 The list of callbacks define the action of the trait. Here, `on_activate` is called when the trait is purchased.
 
 (cpiod: the trait API is changing, I’ll complete later this part)
+
+# How to create a new class
+
+# How to create a new item (weapon, enemy, perk, etc.)
+
+They all follow the same pattern. Each item is described by a blueprint. Take a look at a blueprint of the same category to see how they are structured.
+
+You can defined a base blueprint so every value you do not define in your blueprint will have by default the value of the base blueprint:
+`blueprint = "auto_rifle"`
+
+Weight is proportional to the probability of appearance: smaller weight, smaller probability. dmin (resp. dmax, dmed) is the minimum (resp. maximum, mean) appearance depth.
+
+# Change existing code
+
+If you want to modify existing stuff (nerf an enemy, buff a weapon, or the contrary), you can just put the modified blueprint in your code with the same name as the original. Your modified version will override the original definition.
