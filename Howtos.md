@@ -30,6 +30,10 @@ This is the simplest, just add the blueprint and a visual blueprint in gfx.lua (
 
 Keywords controls from what type of containers that item drops, weight how often, and dmin, dmed and dmax control how deep it can be found.
 
+## Item perks
+
+You can add item perks to the random pool easily - just check the existing perks in perk.lua/weapon_perk.lua and be sure to fill the lists compoenent properly for them to appear on proper found items!
+
 ## Enemy
 
 Adding enemies can be really simple or extremely complex depending on whether you want to dabble with custom graphics. In general add it like items above with the lists etc. Visuals can be copied from existing enemies. You can modifiy the textures for new enemies. As far as meshes - I'll get to this eventually, but don't expect it to be easy!
