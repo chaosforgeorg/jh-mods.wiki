@@ -2,7 +2,9 @@ ECS (entity-component-system) is a software architecture used in many video game
 
 In Jupiter Hell, the set of components attached to one entity is structured as a tree. For example, the entity associated to the player may have the "player" component (as a root), a weapon component (as a child of the player) and this weapon can have a perk (as a child of the weapon).
 
-Components are created with blueprints, typically with `item:attach("blueprint_name")` that attaches it to `item`.
+Components are created with blueprints, typically with `item:attach("blueprint_name")` that attaches it to `item`. To detach something, use `world:detach(smthg)`.
+
+(cpiod: should world:attach or ecs:attach be used?)
 
 # ecs:root
 
