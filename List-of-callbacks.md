@@ -4,8 +4,6 @@ Callbacks are Lua functions that are automatically called by the engine when som
 
 Be careful: some callbacks for different kind of blueprints can the same name but different arguments.
 
-(CPIOD: this is very much a work in progress… It would be great to sort them by the type of blueprint they can be applied to)
-
 # Callbacks for all entities
 
 ## on_create
