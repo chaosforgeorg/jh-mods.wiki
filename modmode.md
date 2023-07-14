@@ -2,7 +2,7 @@
 2. edit configuration.lua and set modmode = true;
 
 Now you have access to the following special keys:
-* `(tilde) pulls up the tool menu (you'll need a **Visible** mouse to use it) including an active in-game Lua console
+* `(backtick) pulls up the tool menu (you'll need a **Visible** mouse to use it) including an active in-game Lua console
 * Q toggles god mode
 * F4 goes to next level
 * F5 reveals level
