@@ -34,6 +34,10 @@ Keywords controls from what type of containers that item drops, weight how often
 
 You can add item perks to the random pool easily - just check the existing perks in perk.lua/weapon_perk.lua and be sure to fill the lists compoenent properly for them to appear on proper found items!
 
+## Quests
+
+Similarly to items and perks, you can easily add new "quests". See data/plot/short.lua to see how it's done. The mechanics themselves on how the "generate" table in data is interpreted can be found in core/quest.lua. If people are interested we could add a callback system for easy extension of quest.generate
+
 ## Enemy
 
 Adding enemies can be really simple or extremely complex depending on whether you want to dabble with custom graphics. In general add it like items above with the lists etc. Visuals can be copied from existing enemies. You can modifiy the textures for new enemies. As far as meshes - I'll get to this eventually, but don't expect it to be easy!
@@ -45,7 +49,6 @@ You'll need to at least create a trial to be able to visit a custom created leve
 ## Total Conversions
 
 You might want to look at data/lua/jh_mini as a start. If you're this ambitious, be sure to join the Discord as people will surely help you out if you're willing to invest time! (yes, including the devs :) ).
-
 
 
 
