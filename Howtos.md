@@ -1,0 +1,47 @@
+Most of the following assume you extracted the files. Paths below are relative to data/lua/
+
+## Challenge
+
+The most simple - in your main.lua (or somewhere else included) register an entity with a "challenge" component - see jh/data/challenges.lua for samples. Done.
+
+## Trial 
+
+Similarly to challenges these can be registered outside and detected automatically. Copy one of the existing trials in jh/data/worlds and start from there. Most importantly you'll need an entity with a challenge component of type "trial" and a world registered for that trial.
+
+## Trait
+
+Copy any trait from jh/data/trait.lua, be sure to require that file and inherit (via blueprint = "x") the trait blueprint. Adding traits to classes is a bit more difficult - you need to make a copy of the class from jh/data/class and add the new trait to the trait table. If you register the class again in a mod it will override it as with any blueprint. Unfortunately that also means that there is no way for several mods to modify the same class :( - you can however try to make a copied class and add your changes there (see below)
+
+## Class
+
+Note that internally classes are called klasses. Reasons are convoluted :P. Nowadays it should be enough to register the class entity, and reuse entity = "player_marine" (or other) in the klass component - a new player_XXX entity only needs to be made if your custom class should have a different skin when without armor. For simplicity it can be also beneficial to reuse the id component - it is used only for item random generation cases.
+
+## Item
+
+This is the simplest, just add the blueprint and a visual blueprint in gfx.lua (you need only an icon definition for non-weapon/armor). If you want a weapon or armor it would be simplest to copy or inherit an existing armor/weapon. The item can be added in any modified content you do (like to classes, enemies, levels etc) and/or added to the general loot table:
+
+	lists = {
+		group    = "item",
+		keywords = { "general", },
+		weight   = 1000,
+		dmin     = 5,
+		dmed     = 10,
+	},
+
+Keywords controls from what type of containers that item drops, weight how often, and dmin, dmed and dmax control how deep it can be found.
+
+## Enemy
+
+Adding enemies can be really simple or extremely complex depending on whether you want to dabble with custom graphics. In general add it like items above with the lists etc. Visuals can be copied from existing enemies. You can modifiy the textures for new enemies. As far as meshes - I'll get to this eventually, but don't expect it to be easy!
+
+## Levels
+
+You'll need to at least create a trial to be able to visit a custom created level. Follow either the arena trial or base of haste trial and sourcedive a lot!
+
+## Total Conversions
+
+You might want to look at data/lua/jh_mini as a start. If you're this ambitious, be sure to join the Discord as people will surely help you out if you're willing to invest time! (yes, including the devs :) ).
+
+
+
+
