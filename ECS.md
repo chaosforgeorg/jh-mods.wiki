@@ -1,4 +1,8 @@
-TODO: explain how it works, the hierarchy (children/parent), what is manipulated by the lua (hash/id/etc.)
+ECS (entity-component-system) is a software architecture used in many video game and most notably in roguelikes. Each element in the game (weapon, enemy, item, player, etc.) is an "entity" (typically a number in memory) with associated "components" that can be attached or detached.
+
+In Jupiter Hell, the set of components attached to one entity is structured as a tree. For example, the entity associated to the player may have the "player" component (as a root), a weapon component (as a child of the player) and this weapon can have a perk (as a child of the weapon).
+
+Components are created with blueprints, typically with `item:attach("blueprint_name")` that attaches it to `item`.
 
 # ecs:root
 
