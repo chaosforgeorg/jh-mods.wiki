@@ -12,6 +12,8 @@ Similarly to challenges these can be registered outside and detected automatical
 
 Copy any trait from jh/data/trait.lua, be sure to require that file and inherit (via blueprint = "x") the trait blueprint. Adding traits to classes is a bit more difficult - you need to make a copy of the class from jh/data/class and add the new trait to the trait table. If you register the class again in a mod it will override it as with any blueprint. Unfortunately that also means that there is no way for several mods to modify the same class :( - you can however try to make a copied class and add your changes there (see below)
 
+cpiod: you can add traits without redefining the class, for example with: `table.insert(blueprints["klass_marine"].klass.traits, { "trait_assembly", max = 3, require = { ktrait_army_surplus = 1, } })`
+
 ## Class
 
 Note that internally classes are called klasses. Reasons are convoluted :P. Nowadays it should be enough to register the class entity, and reuse entity = "player_marine" (or other) in the klass component - a new player_XXX entity only needs to be made if your custom class should have a different skin when without armor. For simplicity it can be also beneficial to reuse the id component - it is used only for item random generation cases.
