@@ -10,4 +10,4 @@ Once the mod is public, you may subscribe to it. The game will always prioritize
 
 Anytime you want to update the mod, run "jh --publish my_awesome_mod" again.
 
-NOTICE: as for now there is an unsolved problem with assigning workshop_id, reported currently on Linux. If the workshop_id is falsely assigned, after a failed publish you can go and manually edit (or create) a file called workshop_id in the folder and input the proper workshop_id.
+NOTICE: as for now there is an unsolved problem with assigning workshop_id, reported currently on Linux. If the workshop_id is falsely assigned, after a failed publish you can go and manually edit (or create) a file called meta.lua in the folder and input the proper workshop_id.
