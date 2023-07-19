@@ -52,6 +52,10 @@ Adding enemies can be really simple or extremely complex depending on whether yo
 
 You'll need to at least create a trial to be able to visit a custom created level. Follow either the arena trial or base of haste trial and sourcedive a lot!
 
+## Have 3 or more exits from a level
+
+Not sure just yet. According to the developer "the amount of elevators is totally a soft constraint, you just need to create your own elevator entity".
+
 ## Total Conversions
 
 You might want to look at data/lua/jh_mini as a start. If you're this ambitious, be sure to join the Discord as people will surely help you out if you're willing to invest time! (yes, including the devs :) ).
