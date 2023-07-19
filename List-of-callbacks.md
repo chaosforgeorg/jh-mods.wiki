@@ -44,7 +44,7 @@ Called when an entity is on an adjacent tile.
 
 # Callbacks for worlds
 
-Words are registered with "register_world" instead of "register_blueprint"
+Worlds are registered with "register_world" instead of "register_blueprint"
 
 ## on_setup
 
@@ -278,7 +278,7 @@ Called when the weapon is swapped out
 
 ## on_activate
 
-Called when the weapon is equiped?
+Called when the weapon is equipped?
 
     function( self, entity )
 
