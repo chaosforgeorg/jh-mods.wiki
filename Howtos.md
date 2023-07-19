@@ -4,9 +4,13 @@ Most of the following assume you extracted the files. Paths below are relative t
 
 The most simple - in your main.lua (or somewhere else included) register an entity with a "challenge" component - see jh/data/challenges.lua for samples. Done.
 
+Challenges conceptually are a modified version of the standard game, so use the default world (aka the definition of levels, branches how they are generated, etc).
+
 ## Trial 
 
 Similarly to challenges these can be registered outside and detected automatically. Copy one of the existing trials in jh/data/worlds and start from there. Most importantly you'll need an entity with a challenge component of type "trial" and a world registered for that trial.
+
+Trials conceptually are the game played through a modified world, hence why a world must be defined when creating a trial. They can also modify the standard rules of the game.
 
 ## Trait
 
