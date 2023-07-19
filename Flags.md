@@ -48,7 +48,7 @@ Identify F/F
 
 ## EF_FLYING
 
-Can fly over things
+Can fly over things, e.g. how Drones and Medusae can cross pits
 
 ## EF_FOLLOW
 
