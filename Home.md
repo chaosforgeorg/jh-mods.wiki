@@ -8,3 +8,6 @@ In particular:
  * [[modmode]]
  * [[nvc extraction]]
  * [[Steam Workshop]]
+
+If you need any help, drop by the official Jupiter Hell discord!
+https://discord.gg/jupiterhell
