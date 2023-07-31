@@ -7,3 +7,4 @@ In particular:
  * [[How to start modding]]
  * [[modmode]]
  * [[nvc extraction]]
+ * [[Steam Workshop]]
