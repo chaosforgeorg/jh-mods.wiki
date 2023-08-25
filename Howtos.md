@@ -60,5 +60,9 @@ Not sure just yet. According to the developer "the amount of elevators is totall
 
 You might want to look at data/lua/jh_mini as a start. If you're this ambitious, be sure to join the Discord as people will surely help you out if you're willing to invest time! (yes, including the devs :) ).
 
-
+## Buffs
+Tips for creating status effects aka buffs:
+* Buffs added to entities will trigger ON_ATTACH.
+* Buffs have a duration when attached to an entity, and when it ends ON_DETACH is invoked.
+* Buffs attributes are deltas to be applied, not the new value you want the attribute to be.
 
