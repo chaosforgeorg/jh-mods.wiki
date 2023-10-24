@@ -38,7 +38,7 @@ Keywords controls from what type of containers that item drops, weight how often
 
 ## Item perks
 
-You can add item perks to the random pool easily - just check the existing perks in perk.lua/weapon_perk.lua and be sure to fill the lists compoenent properly for them to appear on proper found items!
+You can add item perks to the random pool easily - just check the existing perks in perk.lua/weapon_perk.lua and be sure to fill the lists component properly for them to appear on proper found items!
 
 ## Quests
 
@@ -65,4 +65,8 @@ Tips for creating status effects aka buffs:
 * Buffs added to entities will trigger ON_ATTACH.
 * Buffs have a duration when attached to an entity, and when it ends ON_DETACH is invoked.
 * Buffs attributes are deltas to be applied, not the new value you want the attribute to be.
+* Buffs attached to an entity directly don't have a duration, buffs added using add_buff() will always have a duration.
+
+## Data
+Any entity can have an data object added to it (self.data = {}), and data can hold any object type. Conversely you can't add other arbitrarily named objects to an entity - only data.
 
