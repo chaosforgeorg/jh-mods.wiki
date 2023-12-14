@@ -8,7 +8,7 @@
 
 Most challenges follow the same pattern: it register a new blueprint with the special rules and a new blueprint that defines the challenges itself. For example:
 
-```
+```lua
 register_blueprint "runtime_impatience"
 {
     flags = { EF_NOPICKUP }, 
@@ -60,7 +60,7 @@ The second blueprint defines the challenge and includes the description, etc. Th
 
 Take a look at this old trait:
 
-```
+```lua
 register_blueprint "trait_golddigger"
 {
 	blueprint = "trait",
