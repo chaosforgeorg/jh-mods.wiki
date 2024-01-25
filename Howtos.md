@@ -70,3 +70,8 @@ Tips for creating status effects aka buffs:
 ## Data
 Any entity can have an data object added to it (self.data = {}), and data can hold any object type. Conversely you can't add other arbitrarily named objects to an entity - only data.
 
+## To drop/place/spawn an entity in the first free space next to a coordinate use:
+```world:get_level():drop_coord(THE COORD)```
+
+Getting the coordinate of an entity can be done with world:get_position( entity )
+
